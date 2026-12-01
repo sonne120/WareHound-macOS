@@ -75,7 +75,7 @@ final class ProxyViewModel {
     }
 
     func start() {
-        guard LicenseManager.shared.requireLicense() else { return }
+        // LICENSE-DISABLED: guard LicenseManager.shared.requireLicense() else { return }
         guard (1...65_535).contains(listenPort) else {
             status = "Choose a port between 1 and 65535."
             return

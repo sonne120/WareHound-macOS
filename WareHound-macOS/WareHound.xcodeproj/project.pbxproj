@@ -40,6 +40,11 @@
 		ACD3286AD991B8A2B07DEDD0 /* SettingsViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = D367D4A76A1791112523ED2C /* SettingsViewModel.swift */; };
 		B0A802D2BEEDB05154C37ADC /* SnifferBridge.swift in Sources */ = {isa = PBXBuildFile; fileRef = 047D329E8817B2B511F1C313 /* SnifferBridge.swift */; };
 		C662590BC7F261D403B9172F /* StatisticsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D929D6A8A926723FFFB9D879 /* StatisticsView.swift */; };
+		4E574D4150000000000000B1 /* NetworkMapModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4E574D4150000000000000A1 /* NetworkMapModels.swift */; };
+		4E574D4150000000000000B2 /* NetworkScanner.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4E574D4150000000000000A2 /* NetworkScanner.swift */; };
+		4E574D4150000000000000B3 /* OUIDatabase.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4E574D4150000000000000A3 /* OUIDatabase.swift */; };
+		4E574D4150000000000000B4 /* NetworkMapViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4E574D4150000000000000A4 /* NetworkMapViewModel.swift */; };
+		4E574D4150000000000000B5 /* NetworkMapView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4E574D4150000000000000A5 /* NetworkMapView.swift */; };
 		CC27FD6B77708D3C3453FDD9 /* SnapshotWire.swift in Sources */ = {isa = PBXBuildFile; fileRef = C6DC5E27435B548577D684C2 /* SnapshotWire.swift */; };
 		FE428B95C667E3D238CF561D /* CaptureStatistics.swift in Sources */ = {isa = PBXBuildFile; fileRef = BCC599475CDAC2F5911BCB2E /* CaptureStatistics.swift */; };
 /* End PBXBuildFile section */
@@ -118,6 +123,11 @@
 		D2DA782489C6535826F8F1E2 /* WareHound.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = WareHound.entitlements; sourceTree = "<group>"; };
 		D367D4A76A1791112523ED2C /* SettingsViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsViewModel.swift; sourceTree = "<group>"; };
 		D929D6A8A926723FFFB9D879 /* StatisticsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StatisticsView.swift; sourceTree = "<group>"; };
+		4E574D4150000000000000A1 /* NetworkMapModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NetworkMapModels.swift; sourceTree = "<group>"; };
+		4E574D4150000000000000A2 /* NetworkScanner.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NetworkScanner.swift; sourceTree = "<group>"; };
+		4E574D4150000000000000A3 /* OUIDatabase.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OUIDatabase.swift; sourceTree = "<group>"; };
+		4E574D4150000000000000A4 /* NetworkMapViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NetworkMapViewModel.swift; sourceTree = "<group>"; };
+		4E574D4150000000000000A5 /* NetworkMapView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NetworkMapView.swift; sourceTree = "<group>"; };
 		E2CC22DEF26721435115CC43 /* PacketParser.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PacketParser.swift; sourceTree = "<group>"; };
 		ED97486FEEF1DEBF5A0D1CFA /* sniffer_ipc.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = sniffer_ipc.h; sourceTree = "<group>"; };
 		F9D00123DB1DA26DD81DE29E /* DashboardViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DashboardViewModel.swift; sourceTree = "<group>"; };
@@ -174,6 +184,7 @@
 				F9D00123DB1DA26DD81DE29E /* DashboardViewModel.swift */,
 				D367D4A76A1791112523ED2C /* SettingsViewModel.swift */,
 				A43D6EAD9BB83E8FAA7FD1F8 /* StatisticsViewModel.swift */,
+				4E574D4150000000000000A4 /* NetworkMapViewModel.swift */,
 			);
 			path = ViewModels;
 			sourceTree = "<group>";
@@ -239,6 +250,7 @@
 				41B831ECFF8A983EA19E1819 /* PacketDetailView.swift */,
 				A1A1A1A1A1A1A1A1A1A10012 /* FollowStreamView.swift */,
 				D929D6A8A926723FFFB9D879 /* StatisticsView.swift */,
+				4E574D4150000000000000A5 /* NetworkMapView.swift */,
 				281184E8300436AE00F3E931 /* PortLabelEditorView.swift */,
 				A55E7C47A55E7C47A55E000D /* HttpHistoryView.swift */,
 				A55E7C47A55E7C47A55E0009 /* LicenseView.swift */,
@@ -250,6 +262,7 @@
 			isa = PBXGroup;
 			children = (
 				BCC599475CDAC2F5911BCB2E /* CaptureStatistics.swift */,
+				4E574D4150000000000000A1 /* NetworkMapModels.swift */,
 				3A139B62A5293CEB7B73619E /* PacketModel.swift */,
 			);
 			path = Models;
@@ -273,6 +286,8 @@
 			isa = PBXGroup;
 			children = (
 				894D3DB5A5D3061B57A72E77 /* LoggerService.swift */,
+				4E574D4150000000000000A2 /* NetworkScanner.swift */,
+				4E574D4150000000000000A3 /* OUIDatabase.swift */,
 				B7A100000000000000000011 /* LocalProxyService.swift */,
 				C8B200000000000000000012 /* AdminShell.swift */,
 				C8B200000000000000000011 /* SystemProxy.swift */,
@@ -508,6 +523,11 @@
 				22FF40FB85710917DF2F619D /* DashboardView.swift in Sources */,
 				43CA5D8F4B6DCEFC44FC9BC6 /* PacketDetailView.swift in Sources */,
 				C662590BC7F261D403B9172F /* StatisticsView.swift in Sources */,
+				4E574D4150000000000000B1 /* NetworkMapModels.swift in Sources */,
+				4E574D4150000000000000B2 /* NetworkScanner.swift in Sources */,
+				4E574D4150000000000000B3 /* OUIDatabase.swift in Sources */,
+				4E574D4150000000000000B4 /* NetworkMapViewModel.swift in Sources */,
+				4E574D4150000000000000B5 /* NetworkMapView.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -543,6 +563,7 @@
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.developer-tools";
 				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				INFOPLIST_KEY_NSLocalNetworkUsageDescription = "WareHound looks for the devices on your local network to draw the Network map.";
 				INFOPLIST_KEY_NSMainStoryboardFile = "";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
@@ -762,6 +783,7 @@
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.developer-tools";
 				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				INFOPLIST_KEY_NSLocalNetworkUsageDescription = "WareHound looks for the devices on your local network to draw the Network map.";
 				INFOPLIST_KEY_NSMainStoryboardFile = "";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",

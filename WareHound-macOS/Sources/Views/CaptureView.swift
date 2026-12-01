@@ -1403,6 +1403,7 @@ struct CaptureView: View {
 
 enum AppSection: String, CaseIterable, Identifiable {
     case capture = "Capture"
+    case network = "Network"
     // Proxy section hidden from the sidebar; ProxyView/ProxyViewModel stay in the target.
     // case proxy = "Proxy"
     case dashboard = "Dashboard"
@@ -1414,6 +1415,7 @@ enum AppSection: String, CaseIterable, Identifiable {
     var icon: String {
         switch self {
         case .capture: "dot.radiowaves.left.and.right"
+        case .network: "point.3.filled.connected.trianglepath.dotted"
         // case .proxy: "arrow.left.arrow.right"
         case .dashboard: "square.grid.2x2"
         case .statistics: "chart.bar.xaxis"
@@ -1428,6 +1430,7 @@ struct MainWindow: View {
     @State private var proxyVM = ProxyViewModel()
     @State private var dashboardVM = DashboardViewModel()
     @State private var statisticsVM: StatisticsViewModel
+    @State private var networkVM: NetworkMapViewModel
     @State private var logVM = LogViewModel()
     @State private var section: AppSection = .capture
     @Bindable private var settings = SettingsViewModel.shared
@@ -1436,9 +1439,16 @@ struct MainWindow: View {
     init() {
         let capture = CaptureViewModel()
         let stats = StatisticsViewModel(captureViewModel: capture)
-        capture.onCaptureStateChanged = { stats.onCaptureStateChanged(isCapturing: $0) }
+        let network = NetworkMapViewModel()
+        capture.onCaptureStateChanged = {
+            stats.onCaptureStateChanged(isCapturing: $0)
+            network.onCaptureStateChanged(isCapturing: $0)
+        }
+        capture.onPacketBatch = { network.ingest($0) }
+        capture.onPacketsCleared = { network.resetTraffic() }
         _captureVM = State(initialValue: capture)
         _statisticsVM = State(initialValue: stats)
+        _networkVM = State(initialValue: network)
     }
 
     var body: some View {
@@ -1457,9 +1467,9 @@ struct MainWindow: View {
                 .padding(.top, 22)
                 .padding(.bottom, 8)
 
-                licenseBadge
-                    .padding(.horizontal, 12)
-                    .padding(.bottom, 10)
+                // LICENSE-DISABLED: licenseBadge
+                    // LICENSE-DISABLED: .padding(.horizontal, 12)
+                    // LICENSE-DISABLED: .padding(.bottom, 10)
 
                 List(AppSection.allCases, selection: $section) { s in
                     Label(s.rawValue, systemImage: s.icon).tag(s)
@@ -1471,6 +1481,11 @@ struct MainWindow: View {
             case .capture:
                 CaptureView(viewModel: captureVM)
                     .toolbar { capturePcapToolbar }
+            case .network:
+                NetworkMapView(viewModel: networkVM, capture: captureVM, onShowInCapture: { filter in
+                    captureVM.filterText = filter
+                    section = .capture
+                })
             // case .proxy: ProxyView(viewModel: proxyVM)
             case .dashboard: DashboardView(viewModel: dashboardVM)
             case .statistics: StatisticsView(viewModel: statisticsVM)
@@ -1481,9 +1496,9 @@ struct MainWindow: View {
         .tint(AppColors.accent)
         .preferredColorScheme(settings.darkModeEnabled ? .dark : .light)
         .navigationTitle("WareHound")
-        .sheet(isPresented: $license.isLicenseSheetPresented) { LicenseView() }
+        // LICENSE-DISABLED: .sheet(isPresented: $license.isLicenseSheetPresented) { LicenseView() }
         .onAppear {
-            if !license.isUsable { license.isLicenseSheetPresented = true }
+            // LICENSE-DISABLED: if !license.isUsable { license.isLicenseSheetPresented = true }
             // A crash while routing left the system proxy pointing at a proxy that is not running.
             if proxyVM.systemProxyNeedsRestore { proxyVM.restoreSystemProxy() }
         }

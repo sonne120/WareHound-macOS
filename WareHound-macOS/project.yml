@@ -1,0 +1,74 @@
+# Reference XcodeGen spec only.
+# The checked-in WareHound.xcodeproj is the current build source of truth.
+# Keep this file in sync if you later switch the workflow back to XcodeGen.
+
+name: WareHound
+options:
+  bundleIdPrefix: com.sonne120
+  deploymentTarget:
+    macOS: "14.0"
+  createIntermediateGroups: true
+
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    SWIFT_INCLUDE_PATHS: "$(SRCROOT)/CSniffer"
+    LIBRARY_SEARCH_PATHS:
+      - "$(inherited)"
+      - "$(SRCROOT)/Frameworks"
+    LD_RUNPATH_SEARCH_PATHS:
+      - "$(inherited)"
+      - "@executable_path/../Frameworks"
+      - "$(SRCROOT)/Frameworks"
+    # Ad-hoc local signing so the project builds without a paid team. To
+    # actually RUN the tunnel you must set DEVELOPMENT_TEAM + a provisioning
+    # profile carrying the packet-tunnel-provider entitlement (paid account).
+    CODE_SIGN_STYLE: Manual
+    CODE_SIGN_IDENTITY: "-"
+
+targets:
+  WareHound:
+    type: application
+    platform: macOS
+    sources:
+      - path: Sources
+      - path: CSniffer          # module.modulemap + headers (reference only)
+        buildPhase: none
+    dependencies:
+      - target: WareHoundTunnel
+        embed: true             # embed the .appex into Contents/PlugIns
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: true
+        PRODUCT_BUNDLE_IDENTIFIER: com.sonne120.WareHound
+        INFOPLIST_KEY_LSApplicationCategoryType: public.app-category.developer-tools
+        ENABLE_HARDENED_RUNTIME: true
+        CODE_SIGN_ENTITLEMENTS: WareHound.entitlements
+    scheme:
+      testTargets: []
+
+  # Network Extension (Packet Tunnel) — its own process; hosts the C++
+  # libsniffer + Rust/smoltcp core and forwards traffic (tun2socks).
+  WareHoundTunnel:
+    type: app-extension
+    platform: macOS
+    sources:
+      - path: PacketTunnel/PacketTunnelProvider.swift
+      - path: CSniffer
+        buildPhase: none
+    dependencies:
+      - framework: Frameworks/libsniffer.dylib
+        embed: true
+        codeSign: true
+    info:
+      path: PacketTunnel/Info.plist
+      properties:
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.networkextension.packet-tunnel
+          NSExtensionPrincipalClass: $(PRODUCT_MODULE_NAME).PacketTunnelProvider
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.sonne120.WareHound.Tunnel
+        PRODUCT_NAME: WareHoundTunnel
+        ENABLE_HARDENED_RUNTIME: true
+        CODE_SIGN_ENTITLEMENTS: PacketTunnel/WareHoundTunnel.entitlements

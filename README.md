@@ -313,6 +313,26 @@ WareHound-macOS/scripts/capture-containers.sh [seconds] [maxPackets] [bpf filter
 WareHound-macOS/scripts/capture-containers.sh 20 10000 tcp port 9092 or tcp port 6379
 ```
 
+## Network map
+
+![Network section: the router in the middle, the Internet above, this Mac below, other devices around them, and HTTPS and QUIC traffic moving along the links](images/image_7.png)
+
+The **Network** section draws a live map of the devices on your current network.
+The router sits in the middle, the Internet above it, your Mac below, and every
+other device around them. The panel on the right shows the connection, upload and
+download totals, and bytes per protocol.
+
+- **Scan** sweeps the subnet and reads the ARP table to find devices. They are
+  named from ARP, DHCP, mDNS, reverse DNS and the vendor behind the MAC address.
+- While a capture runs, each moving dot is traffic going from sender to receiver,
+  coloured by protocol. **Labels** shows or hides the protocol tags.
+- Click a device for its address, vendor and traffic, or choose
+  **Show Packets in Capture** to filter the packet table to it.
+- The **Devices** tab lists the same devices as cards.
+
+On a switched network the capture sees your Mac's own traffic plus broadcast and
+multicast, so other devices appear on the map but only their broadcasts move.
+
 ## Other sections
 
 - **Dashboard**: saved capture snapshots. Review, export CSV, or delete.

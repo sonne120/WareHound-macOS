@@ -234,7 +234,7 @@ struct SettingsView: View {
                 captureCard
                 backendCard
                 httpsCard
-                licenseCard
+                // LICENSE-DISABLED: licenseCard
             }
         case 2:
             VStack(spacing: 16) {
@@ -251,7 +251,7 @@ struct SettingsView: View {
                 protocolColorsCard
                 backendCard
                 httpsCard
-                licenseCard
+                // LICENSE-DISABLED: licenseCard
             }
         default:
             EmptyView()
